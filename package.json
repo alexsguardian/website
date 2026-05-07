@@ -1,7 +1,7 @@
 {
   "name": "alexsguardian-website",
   "description": "Alex's Guardian website built on Accessible Astro Starter Theme",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "author": "alexandzors",
   "license": "MIT",
   "type": "module",
@@ -30,10 +30,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/incluud/accessible-astro-starter.git"
+    "url": "git+https://github.com/alexsguardian/website.git"
   },
   "bugs": {
-    "url": "https://github.com/incluud/accessible-astro-starter/issues"
+    "url": "https://github.com/alexsguardian/website/issues"
   },
   "devDependencies": {
     "@astrojs/mdx": "^4.3.5",
