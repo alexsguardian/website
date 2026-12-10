@@ -1,0 +1,116 @@
+---
+/**
+ * Site-wide status popup. Shown once per browser session; dismissal is stored
+ * in sessionStorage under `storageKey`. Change the key when the message changes
+ * so visitors who dismissed the old one see the new one.
+ */
+interface Props {
+  enabled?: boolean
+  storageKey?: string
+}
+
+const { enabled = true, storageKey = 'status-popup-dismissed-2026-12-no-new-customers' } = Astro.props
+---
+
+{
+  enabled && (
+    <dialog id="status-popup" class="status-popup" aria-labelledby="status-popup-title" data-storage-key={storageKey}>
+      <h2 id="status-popup-title" class="status-popup__title">
+        Not accepting new customers
+      </h2>
+      <p>We are currently not taking on new customers.</p>
+      <p>Current customers can continue to use their current contact channel for support.</p>
+      <form method="dialog" class="status-popup__actions">
+        <button type="submit" class="status-popup__button" autofocus>
+          Got it
+        </button>
+      </form>
+    </dialog>
+  )
+}
+
+<script>
+  function initStatusPopup() {
+    const dialog = document.getElementById('status-popup') as HTMLDialogElement | null
+    if (!dialog || typeof dialog.showModal !== 'function') return
+
+    const key = dialog.dataset.storageKey ?? 'status-popup-dismissed'
+    try {
+      if (sessionStorage.getItem(key)) return
+    } catch {
+      /* storage unavailable: show anyway */
+    }
+
+    dialog.addEventListener(
+      'close',
+      () => {
+        try {
+          sessionStorage.setItem(key, '1')
+        } catch {
+          /* ignore */
+        }
+      },
+      { once: true },
+    )
+
+    // Close when clicking the backdrop
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close()
+    })
+
+    dialog.showModal()
+  }
+
+  // Runs on initial load and after every ClientRouter navigation
+  document.addEventListener('astro:page-load', initStatusPopup)
+</script>
+
+<style>
+  .status-popup {
+    margin: auto;
+    max-width: min(32rem, calc(100vw - 2rem));
+    padding: var(--space-m, 1.5rem);
+    border: 2px solid var(--link-color);
+    border-radius: var(--radius-large, 0.5rem);
+    background-color: var(--background-color);
+    color: var(--foreground-color);
+    text-align: center;
+  }
+
+  .status-popup::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+  }
+
+  .status-popup__title {
+    margin-block-end: var(--space-s, 1rem);
+    font-size: var(--font-size-2, 1.5rem);
+  }
+
+  .status-popup p {
+    margin-block: 0 var(--space-xs, 0.5rem);
+  }
+
+  .status-popup__actions {
+    margin-block-start: var(--space-m, 1.5rem);
+  }
+
+  .status-popup__button {
+    cursor: pointer;
+    padding: 0.5rem 1.5rem;
+    border: 2px solid var(--link-color);
+    border-radius: var(--radius-large, 0.5rem);
+    background-color: var(--link-color);
+    color: var(--background-color);
+    font-weight: 700;
+  }
+
+  .status-popup__button:hover {
+    background-color: transparent;
+    color: var(--link-color);
+  }
+
+  .status-popup__button:focus-visible {
+    outline: 2px solid var(--foreground-color);
+    outline-offset: 3px;
+  }
+</style>

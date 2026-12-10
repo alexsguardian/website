@@ -4,6 +4,7 @@ import '../assets/scss/index.scss'
 import SiteMeta from '@components/SiteMeta.astro'
 import Header from '@components/Header.astro'
 import Footer from '@components/Footer.astro'
+import StatusPopup from '@components/StatusPopup.astro'
 import { ClientRouter } from 'astro:transitions'
 
 const {
@@ -47,6 +48,7 @@ const ga_key = import.meta.env.GA_KEY || '';
       <slot />
     </main>
     <Footer showCallToAction={showCallToAction} />
+    <StatusPopup />
     <style lang="scss" is:global>
       @use '../assets/scss/base/mixins' as *;
 
