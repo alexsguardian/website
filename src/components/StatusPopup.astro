@@ -16,10 +16,14 @@ const { enabled = true, storageKey = 'status-popup-dismissed-2026-12-no-new-cust
   enabled && (
     <dialog id="status-popup" class="status-popup" aria-labelledby="status-popup-title" data-storage-key={storageKey}>
       <h2 id="status-popup-title" class="status-popup__title">
-        Not accepting new customers
+        Notice
       </h2>
-      <p>We are currently not taking on new customers.</p>
-      <p>Current customers can continue to use their current contact channel for support.</p>
+      <p>
+        Alex's Guardian is currently unable to take on new clients. Current clients, please continue using your current
+        contact channel for support.
+      </p>
+      <p>Sorry for the inconvenience.</p>
+      <p class="status-popup__signature">- Alex</p>
       <form method="dialog" class="status-popup__actions">
         <button type="submit" class="status-popup__button" autofocus>
           Got it
@@ -88,6 +92,10 @@ const { enabled = true, storageKey = 'status-popup-dismissed-2026-12-no-new-cust
 
   .status-popup p {
     margin-block: 0 var(--space-xs, 0.5rem);
+  }
+
+  .status-popup__signature {
+    font-style: italic;
   }
 
   .status-popup__actions {
